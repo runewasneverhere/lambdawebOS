@@ -489,7 +489,7 @@
         input.disabled = false;
         button.disabled = false;
         errorEl.textContent = '';
-        input.focus();
+        input.focus({ preventScroll: true });
         return;
       }
       input.disabled = true;
@@ -534,7 +534,7 @@
       const left = MAX_TRIES - fails;
       errorEl.textContent = `Wrong password. ${left} ${left === 1 ? 'try' : 'tries'} left.`;
       button.disabled = false;
-      input.focus();
+      input.focus({ preventScroll: true });
     };
 
     button.addEventListener('click', submit);

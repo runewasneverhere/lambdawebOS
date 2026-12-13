@@ -44,7 +44,7 @@ window.lambdawebSetup = {
         <p class="su-error" role="alert">${esc(notice || '')}</p>
         <div class="su-actions"><button class="su-btn primary" type="button" data-next>Get Started</button></div>`);
       page.querySelector('[data-next]').addEventListener('click', pageHost);
-      page.querySelector('[data-next]').focus();
+      page.querySelector('[data-next]').focus({ preventScroll: true });
     };
 
     const pageHost = () => {
@@ -72,7 +72,7 @@ window.lambdawebSetup = {
       input.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') next();
       });
-      input.focus();
+      input.focus({ preventScroll: true });
     };
 
     const passwordField = (name, placeholder, autocomplete) =>
@@ -173,7 +173,7 @@ window.lambdawebSetup = {
       page.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' && event.target.tagName === 'INPUT' && event.target.type !== 'file') submit();
       });
-      username.focus();
+      username.focus({ preventScroll: true });
     };
 
     const pageInstall = (account) => {
